@@ -1,6 +1,21 @@
 package app;
 
+import java.util.ArrayList;
+
 public class Tools {
+    public static boolean isUnique(int[] l) {
+        ArrayList<Integer> were = new ArrayList<>();
+        for (int e : l) {
+            if (eqAny(were.stream().mapToInt(Integer::intValue).toArray(), e)) {
+                return false;
+            }
+            were.add(e);
+        }
+        return true;
+    }
+    private Tools() {
+    }
+
     public static boolean eqAny(int[] list, int n) {
         for (int e : list) {
             if (e == n) return true;

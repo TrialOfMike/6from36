@@ -10,16 +10,8 @@ public class Main {
     private static final Scanner sc = new Scanner(System.in);
 
     static {
-        if (balance == 0) {
-            System.out.println("У Вас нет денег, как вы хотите играть?");
-            System.exit(0);
-        }
+        balance = 100;
         System.out.println("Лотерея 6 из 36");
-        try (BufferedReader fr = new BufferedReader(new FileReader("balance.txt"))) {
-            balance = Integer.parseInt(fr.readLine());
-        } catch (FileNotFoundException _) {} catch (IOException _) {
-            System.err.println("Ошибка в программе. попробуйте ее перезапустить.");
-        }
     }
 
     private static int[] randomize() {
@@ -102,10 +94,6 @@ public class Main {
                 break;
             } else if (ans.equalsIgnoreCase("нет")) {
                 System.out.println("Вы выбрали закончить игру.");
-                FileWriter fw = new FileWriter("balance.txt");
-                fw.write(balance + "");
-                fw.close();
-                break;
             } else {
                 System.out.println("Неправильный ввод. Повторите попытку.");
             }

@@ -6,12 +6,52 @@ import java.util.Scanner;
 import static app.Tools.*;
 
 public class Main {
+    static String login, password;
     private static int balance;
     private static final Scanner sc = new Scanner(System.in);
 
     static {
-        balance = 100;
         System.out.println("Лотерея 6 из 36");
+        System.out.println("Пожалуйста, пройдите авторизацию.");
+        System.out.println("Если вы новичок - придумайте логин и пароль.");
+        System.out.println("Если вы были здесь, Ваш баланс восстановится!");
+        System.out.println("Хотите вывести список использованных логинов, чтобы придумать свой?");
+        if (sc.nextLine().equalsIgnoreCase("да")) {
+            System.out.println("Список исп. логинов:");
+            for (String line : Save.readFile().split("\ns")) {
+                System.out.println("\t" + line.split("/")[0]);
+            }
+        }
+        while (true) {
+            System.out.println("Введите логин");
+            login = sc.nextLine();
+            if (login.indexOf('/') != -1 || login.indexOf(':') != -1) {
+                System.out.println("В логине не должно быть : и /");
+                continue;
+            }
+            System.out.println("Введите пароль");
+            password = sc.nextLine();
+            if (password.indexOf('/') != -1 || password.indexOf(':') != -1) {
+                System.out.println("В пароле не должно быть : и /");
+                continue;
+            }
+            else if (Save.getBalance(login, password) == -1) {
+                System.out.println("Неверный пароль");
+                continue;
+            }
+            else if (Save.getBalance(login, password) == -2) {
+                System.out.println("Ошибка! удалите файл balance.data - у него неверный формат!");
+                System.exit(3);
+            }
+            else if (Save.getBalance(login, password) == -3) {
+                System.out.println("Вы зарегестрированы!");
+                balance = 100;
+            }
+            else {
+                System.out.println("Вы успешно вошли");
+            }
+            break;
+        }
     }
 
     private static int[] randomize() {
@@ -56,9 +96,7 @@ public class Main {
                         return g;
                 } else
                   sc.nextLine();
-            } catch (NumberFormatException e) {
-
-            }
+            } catch (NumberFormatException _) {}
             System.out.println("Неверный ввод. Повторите попытку");
         }
     }
@@ -94,6 +132,7 @@ public class Main {
                 break;
             } else if (ans.equalsIgnoreCase("нет")) {
                 System.out.println("Вы выбрали закончить игру.");
+                Save.saveBalance(login, password, balance);
             } else {
                 System.out.println("Неправильный ввод. Повторите попытку.");
             }

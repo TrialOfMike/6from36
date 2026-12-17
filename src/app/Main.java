@@ -133,6 +133,7 @@ public class Main {
             } else if (ans.equalsIgnoreCase("нет")) {
                 System.out.println("Вы выбрали закончить игру.");
                 Save.saveBalance(login, password, balance);
+                break;
             } else {
                 System.out.println("Неправильный ввод. Повторите попытку.");
             }

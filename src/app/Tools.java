@@ -9,6 +9,7 @@ public class Tools {
         }
         return s;
     }
+
     public static boolean isUnique(int[] l) {
         ArrayList<Integer> were = new ArrayList<>();
         for (int e : l) {
